@@ -28,7 +28,7 @@ public class ClienteController {
         return clienteRepository.findAllByAtivoTrue(paginacao)
                 .map(DadosListagemCliente::new);
     }
-    @PutMapping
+    @PutMapping("/{id}")
     @Transactional
     public void atualizarCliente(@RequestBody @Valid DadosAtualizarCliente dadosCliente) {
         var cliente = clienteRepository.getReferenceById(dadosCliente.id());
